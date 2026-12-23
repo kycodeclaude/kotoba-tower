@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ことばタワー — Kotoba Tower | 地上から宇宙へ</title>
+<meta name="description" content="A Japanese 4-choice tower-climbing game whose rules come from Pollinations embeddings: pick the closest meaning, grow the tower, reach space.">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+</head>
+<body>
+<header>
+  <h1>🗼 ことばタワー</h1>
+  <p class="subtitle">Kotoba Tower — 意味の近さを選んで、地上から宇宙へ登ろう</p>
+  <div class="connect-row">
+    <polli-connect id="polliConnect" budget="1" expiry="7" models="embedding"></polli-connect>
+    <span id="modeBadge" class="badge demo">デモモード（ローカル判定）</span>
+  </div>
+  <p class="note">サインインすると、あなたのPollinations残高（クエストクレジット可）で本物のembeddings判定になります。サインインしなくてもデモモードで遊べます。</p>
+</header>
+
+<main class="layout">
+  <section id="scene" data-zone="0" data-tension="0" aria-label="タワーと空">
+    <div id="stars"></div>
+    <div id="windLines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div id="collapseFx" aria-hidden="true"></div>
+    <div id="dangerVignette" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+    <div class="cloud c3">☁️</div>
+    <div class="planet">🪐</div>
+    <div id="towerWrap">
+      <div id="tower"></div>
+    </div>
+    <div id="ground"><span class="tree">🌳</span><span class="house">🏠</span><span class="tree">🌲</span></div>
+    <div id="altitudeMeter" aria-hidden="true">
+      <div id="altitudeFill"></div>
+      <div id="altitudeRocket">🚀</div>
+      <span class="meter-top">宇宙<br>100km</span>
+      <span class="meter-bottom">地上</span>
+    </div>
+  </section>
+
+  <section class="game-card">
+    <div class="hud">
+      <span id="hudLevel" class="hud-item">Lv.1</span>
+      <span id="hudAltitude" class="hud-item big">0 m</span>
+      <span id="hudZone" class="hud-item">🌱 地上</span>
+      <span id="hudScore" class="hud-item">0 点</span>
+      <span id="hudStreak" class="hud-item"></span>
+      <span id="hudRemaining" class="hud-item">🚀 宇宙まであと23問</span>
+      <span id="hudDanger" class="hud-item danger">⚠️ 一発アウト</span>
+    </div>
+    <p id="qLabel" class="q-label"></p>
+    <p id="qPrompt" class="q-prompt">「登りはじめる」を押してスタート！</p>
+    <p id="qHint" class="hint"></p>
+    <div id="choices" class="choices"></div>
+    <p id="message" class="message" role="status"></p>
+    <p class="rules">正解は、embeddingsで意味が一番近い選択肢。レベルが上がると選択肢同士が近くなって難しくなるよ。<b>間違えたら一発アウト</b>——積み上げたタワーは全部、豪快に崩れ落ちる。高く登るほど崩壊は派手になるよ。</p>
+  </section>
+</main>
+
+<div id="overlay" class="overlay">
+  <div class="overlay-card">
+    <h2 id="overlayTitle"></h2>
+    <p id="overlayBody"></p>
+    <button id="overlayButton" class="primary"></button>
+  </div>
+</div>
+
+<footer>
+  <p>判定モデル：<code>openai/text-embedding-3-small</code>（Pollinations <code>POST /v1/embeddings</code>、クエストクレジット対応）</p>
+  <a href="https://pollinations.ai/?ref=badge"><img alt="Made with pollinations.ai" src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" height="28"></a>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
